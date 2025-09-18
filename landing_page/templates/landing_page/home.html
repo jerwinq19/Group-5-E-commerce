@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}RonJarnok{% endblock %}
+
+{% block content %}
+
+    <!-- Hero page -->
+    {% include 'landing_page/hero-page.html' %}
+    <!-- End Hero page -->
+
+    <section class="container-lg py-5">
+        <!-- Section Header -->
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Featured Products</h1>
+            <p class="text-muted">
+                Discover our most popular items, carefully selected for quality and style
+            </p>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm border-0">
+                    <!-- Product Image -->
+                    <img src="{% static product.image %}" class="card-img-top rounded-3" alt="{{ product.product_name }}">
+
+                    <!-- Card Body -->
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold mb-2">{{ product.product_name }}</h5>
+                        <p class="card-text text-muted small mb-3">{{ product.description }}</p>
+                        <h4 class="text-primary fw-bold mb-3">₱{{ product.product_price }}</h4>
+                        <!-- Rating -->
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <div>
+                                {% for star in stars %}
+                                    {% if forloop.counter <= product.ratings%}
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    {% else %}
+                                        <i class="bi bi-star text-muted"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            <small class="text-muted">({{ product.ratings }}.0)</small>
+                        </div>
+
+                        <!-- Add to Cart -->
+                        <button class="btn btn-outline-primary w-100 fw-semibold rounded-pill">
+                            <i class="bi bi-cart-plus me-2"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- What we Offer Section -->
+    {% include "landing_page/services.html"%}
+    <!-- End Section -->
+
+{% endblock %}
