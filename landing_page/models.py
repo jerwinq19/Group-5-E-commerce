@@ -13,8 +13,8 @@ class Product(models.Model):
     image = models.CharField(max_length=255, default="images/default.jpg")
     product_name = models.CharField(max_length=200)
     description = models.CharField(max_length=250)
-    product_price = models.IntegerField()
-    quantity  = models.IntegerField()
+    product_price = models.IntegerField(default=0)
+    quantity  = models.IntegerField(default=0)
     ratings = models.IntegerField(default=0,validators=[MaxValueValidator(5)])
     category = models.CharField(max_length=30, choices=CATEGORY_CHOICES)
     
